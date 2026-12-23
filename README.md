@@ -6,6 +6,8 @@ This Windows GUI tool lets you set the game's resolution and refresh rate in `ig
 
 The resolution-limit workaround is provided by the [DxWrapper](https://github.com/elishacloud/dxwrapper) project; this tool configures it for Industry Giant 2.
 
+![Industry Giant 2 running at 2560×1440](screenshots/ig2_1440p.jpg)
+
 ## Usage
 
 1. Download `ig2-resolution-tool.exe` from the repository's **Releases** page and place it in the Industry Giant 2 game directory.
