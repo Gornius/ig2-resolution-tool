@@ -1,6 +1,6 @@
 module ig2-resolution-tool
 
-go 1.25.0
+go 1.27.5
 
 require github.com/gen2brain/iup-go/iup v0.42.0
 
