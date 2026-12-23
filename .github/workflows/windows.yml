@@ -2,11 +2,11 @@ name: Build Windows GUI
 
 on:
   push:
-  pull_request:
-  workflow_dispatch:
+    tags:
+      - 'v*'
 
 permissions:
-  contents: read
+  contents: write
 
 jobs:
   build-windows:
@@ -25,9 +25,9 @@ jobs:
         shell: pwsh
         run: go build -tags nocgo -ldflags '-H=windowsgui' -o ig2-resolution-tool.exe .
 
-      - name: Upload executable
-        uses: actions/upload-artifact@v4
+      - name: Create GitHub Release and attach executable
+        uses: softprops/action-gh-release@v2
         with:
-          name: ig2-resolution-tool-windows-x64
-          path: ig2-resolution-tool.exe
-          if-no-files-found: error
+          tag_name: ${{ github.ref_name }}
+          files: ig2-resolution-tool.exe
+          generate_release_notes: true

@@ -8,9 +8,8 @@ The resolution-limit workaround is provided by the [DxWrapper](https://github.co
 
 ## Usage
 
-1. Download `ig2-resolution-tool.exe` from the repository's **Actions** build artifact and place it in the Industry Giant 2 game directory.
+1. Download `ig2-resolution-tool.exe` from the repository's **Releases** page and place it in the Industry Giant 2 game directory.
 2. Run it, enter the desired width, height, and refresh rate, then click **Patch resolution settings**.
 3. If the game still fails at the selected resolution, click **Download and install DxWrapper** to enable the Direct3D 7 resolution hack, then try again.
 4. Optionally check **Make config readonly** to prevent the game from reverting the resolution when it exits.
 
-The GitHub Actions workflow builds a Windows x64 GUI executable and publishes it as an artifact for each push, pull request, or manual run.
