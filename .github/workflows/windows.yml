@@ -1,0 +1,33 @@
+name: Build Windows GUI
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build-windows:
+    runs-on: windows-latest
+    steps:
+      - name: Check out source
+        uses: actions/checkout@v4
+
+      - name: Set up Go
+        uses: actions/setup-go@v5
+        with:
+          go-version: '1.27.5'
+          cache: true
+
+      - name: Build Windows GUI executable
+        shell: pwsh
+        run: go build -tags nocgo -ldflags '-H=windowsgui' -o ig2-resolution-tool.exe .
+
+      - name: Upload executable
+        uses: actions/upload-artifact@v4
+        with:
+          name: ig2-resolution-tool-windows-x64
+          path: ig2-resolution-tool.exe
+          if-no-files-found: error
